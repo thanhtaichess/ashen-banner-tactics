@@ -1,0 +1,75 @@
+// Four campaign maps. Terrain legend: . plain  F thornwood (cover)
+// H high ground  R ruin (heavy cover)  = bridge  * ember shrine
+// L cinder flow (hazard)  ~ black water (blocked)  # basalt wall (blocks sight)
+export const MAPS = [
+  {
+    name: '1 · Ember Ford', objective: 'Defeat every ash-born across the ford.',
+    intro: 'The bridge is the only dry crossing. Hold it, or wade into their arrows.',
+    rows: [
+      '....F~~...F.',
+      '..H..~~..R..',
+      '.....~~.....',
+      '.F...~~..F..',
+      '.....==.....',
+      '..R..~~...H.',
+      '.....~~.....',
+      '.F...~~..F..',
+      '....*~~.....',
+    ],
+    party: [[1, 3], [1, 5], [0, 2], [0, 6], [1, 4], [2, 4]],
+    foes: [['husk', 8, 4], ['husk', 9, 3], ['gravearcher', 10, 2], ['skitter', 8, 6], ['acolyte', 10, 6], ['gravearcher', 9, 7]],
+  },
+  {
+    name: '2 · Thornwood Hollow', objective: 'Clear the hollow. The trees are cover — for both sides.',
+    intro: 'Skitters nest in the thornwood. Take the hills before their archers do.',
+    rows: [
+      '.FF....FF...',
+      '.F..HH...F..',
+      '....FF..R...',
+      '..F....FF.F.',
+      '....*.......',
+      '.R...FF...H.',
+      '...F....F...',
+      '..HH..F..FF.',
+      '.....F......',
+    ],
+    party: [[0, 3], [0, 5], [1, 4], [0, 4], [1, 6], [1, 2]],
+    foes: [['skitter', 6, 2], ['skitter', 7, 6], ['gravearcher', 10, 1], ['gravearcher', 11, 5], ['husk', 8, 4], ['acolyte', 10, 7], ['spitter', 9, 3], ['husk', 7, 4]],
+  },
+  {
+    name: '3 · Sunken Causeway', objective: 'Force the causeway. Walls break line of sight; the shrine mends.',
+    intro: 'A drowned road, two chokepoints, and iron things waiting in the ruins.',
+    rows: [
+      '...~~#......',
+      '.H.~~#..R...',
+      '...~~...F...',
+      '..R==..#....',
+      '...~~#..*...',
+      '....~~..F...',
+      '.F.==#......',
+      '...~~#..R...',
+      '..H.~~......',
+    ],
+    party: [[1, 3], [1, 5], [0, 2], [0, 6], [1, 4], [2, 6]],
+    foes: [['husk', 7, 3], ['husk', 7, 6], ['gravearcher', 11, 2], ['acolyte', 10, 4], ['spitter', 9, 7], ['skitter', 8, 1], ['skitter', 8, 8], ['husk', 9, 4], ['gravearcher', 11, 6]],
+  },
+  {
+    name: '4 · Throne of Cinders', objective: 'Bring down the Ashen Warlord. Cinder flows burn the careless.',
+    intro: 'He stole the banner and built a throne on the ash. Take it back.',
+    rows: [
+      '..F..LL..F..',
+      '....L..L....',
+      '.H...RR...H.',
+      '.....**.....',
+      '..L.......L.',
+      '....F..F....',
+      '.R...LL...R.',
+      '.....LL.....',
+      '............',
+    ],
+    party: [[4, 8], [6, 8], [3, 7], [7, 7], [5, 8], [8, 8]],
+    foes: [['warlord', 5, 2], ['revenant', 4, 3], ['husk', 7, 3], ['acolyte', 3, 1], ['skitter', 8, 1], ['gravearcher', 1, 2], ['gravearcher', 10, 2], ['skitter', 2, 5], ['skitter', 9, 5]],
+    bossMap: true,
+  },
+];
+for (const m of MAPS) { m.w = m.rows[0].length; m.h = m.rows.length; }
