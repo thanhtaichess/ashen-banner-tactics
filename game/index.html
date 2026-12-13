@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashen Banner Tactics — turn-based tactics</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #10151d; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #game {
+    width: min(100vw, 160vh); height: min(62.5vw, 100vh);
+    display: block; touch-action: none; outline: none; cursor: pointer;
+    box-shadow: 0 0 60px rgba(0,0,0,0.6);
+  }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="800" tabindex="0"
+  aria-label="Ashen Banner Tactics: a turn-based tactics game. Click a hero, click a blue tile to move, click a foe to see the damage forecast, then confirm. Press H for help."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
